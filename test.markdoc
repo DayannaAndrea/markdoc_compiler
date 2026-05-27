@@ -1,0 +1,10 @@
+@page "Este es un titulo"
+@style theme="ligth"
+
+# Este es un test
+## Este es un H2
+### Este es un H3
+
+@para{
+    donde estamos probando que el lenguaje construido llamado MarkDoc funciona de forma correcta
+}

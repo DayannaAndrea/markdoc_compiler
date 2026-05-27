@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Python para Principiantes</title>
+  <style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f5;
+    --text: #1a1a1a;
+    --text-muted: #666666;
+    --accent: #2563eb;
+    --border: #e0e0e0;
+    --code-bg: #f0f0f0;
+    --code-text: #c7254e;
+    --link: #2563eb;
+    --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: 17px;
+  line-height: 1.75;
+  padding: 0;
+}
+
+.page-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Encabezados ── */
+h1, h2, h3 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+h1 { font-size: 2.2rem; border-bottom: 3px solid var(--accent); padding-bottom: 0.3rem; }
+h2 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; }
+h3 { font-size: 1.2rem; }
+
+/* ── Párrafo ── */
+p { margin-bottom: 1rem; }
+
+/* ── Listas ── */
+ul, ol { margin: 0.5rem 0 1rem 1.6rem; }
+li { margin-bottom: 0.3rem; }
+
+/* ── Tabla ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+th {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+tr:nth-child(even) td { background: var(--bg-alt); }
+
+/* ── Código ── */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+pre code {
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.lang-badge {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  float: right;
+  margin-bottom: 0.3rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── HR ── */
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* ── Imagen ── */
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 0.8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+/* ── Enlace ── */
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-bottom-color: var(--link); }
+
+/* ── Bold / Italic ── */
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ── DIV con clase ── */
+.container { max-width: 680px; margin: 0 auto; }
+.highlight { background: var(--bg-alt); border-left: 4px solid var(--accent);
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.note      { background: #fffbeb; border-left: 4px solid #f59e0b;
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.warning   { background: #fff1f2; border-left: 4px solid #f43f5e;
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+
+/* ── TOC ── */
+nav.toc {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+nav.toc h4 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+nav.toc ul { margin: 0; list-style: none; padding: 0; }
+nav.toc li { margin: 0.2rem 0; }
+nav.toc li.level2 { padding-left: 1rem; }
+nav.toc li.level3 { padding-left: 2rem; }
+nav.toc a  { color: var(--text-muted); font-size: 0.88rem; }
+nav.toc a:hover { color: var(--link); }
+
+/* ── Header del documento ── */
+header.doc-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+}
+header.doc-header h1 {
+  font-size: 2.6rem;
+  border: none;
+  margin: 0;
+}
+
+footer.doc-footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="doc-header">
+      <h1>Guía de Python para Principiantes</h1>
+    </header>
+    <main>
+    <nav class="toc">
+      <h4>Tabla de Contenidos</h4>
+      <ul>
+      <li class="level1"><a href="#introducción-a-python">Introducción a Python</a></li>
+      <li class="level2"><a href="#qué-es-python">¿Qué es Python?</a></li>
+      <li class="level2"><a href="#características-principales">Características Principales</a></li>
+      <li class="level2"><a href="#versiones-importantes">Versiones Importantes</a></li>
+      <li class="level2"><a href="#tu-primer-programa">Tu Primer Programa</a></li>
+      <li class="level2"><a href="#variables-y-tipos-de-datos">Variables y Tipos de Datos</a></li>
+      <li class="level2"><a href="#conclusión">Conclusión</a></li>
+      </ul>
+    </nav>
+      <h1 id="introducción-a-python-1">Introducción a Python</h1>
+      <h2 id="qué-es-python-1">¿Qué es Python?</h2>
+      <p>Python es un lenguaje de programación <strong>interpretado</strong>y de <em>alto nivel</em>,conocido por su sintaxis limpia y legible. Fue creado por<a href="https://es.wikipedia.org/wiki/Guido_van_Rossum" target="_blank" rel="noopener">Guido van Rossum</a>en 1991.</p>
+      <h2 id="características-principales-1">Características Principales</h2>
+      <ul>
+        <li>Sintaxis <strong>simple y legible</strong></li>
+        <li>Tipado <em>dinámico</em></li>
+        <li>Gran ecosistema de <strong>bibliotecas</strong></li>
+        <li>Comunidad <em>activa y grande</em></li>
+        <li>Multiplataforma: <span class="highlight">Windows, macOS, Linux</span></li>
+      </ul>
+      <h2 id="versiones-importantes-1">Versiones Importantes</h2>
+      <table>
+        <thead><tr>
+          <th>Versión</th>
+          <th>Año</th>
+          <th>Novedad Principal</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Python 2</td>
+            <td>2000</td>
+            <td>Recolector de basura</td>
+          </tr>
+          <tr>
+            <td>Python 3</td>
+            <td>2008</td>
+            <td>Unicode nativo</td>
+          </tr>
+          <tr>
+            <td>3.10</td>
+            <td>2021</td>
+            <td>Match-case (pattern match)</td>
+          </tr>
+          <tr>
+            <td>3.12</td>
+            <td>2023</td>
+            <td>Mejoras de rendimiento</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h2 id="tu-primer-programa-1">Tu Primer Programa</h2>
+      <p>El clásico <code>Hello, World!</code>en Python es extremadamente sencillo:</p>
+      <pre><span class="lang-badge">python</span><code>print( ¡Hola, Mundo! ) nombre  = input( ¿Cómo te llamas?  ) print(f Bienvenido, {nombre}! )</code></pre>
+      <h2 id="variables-y-tipos-de-datos-1">Variables y Tipos de Datos</h2>
+      <p>Python tiene los siguientes tipos de datos fundamentales:</p>
+      <ol>
+        <li><strong>int</strong>– números enteros: <code>x  = 42</code></li>
+        <li><strong>float</strong>– números decimales: <code>pi  = 3.14</code></li>
+        <li><strong>str</strong>– cadenas de texto: <code>nombre  = Python</code></li>
+        <li><strong>bool</strong>– valores lógicos: <code>activo  = True</code></li>
+        <li><strong>list</strong>– listas mutables: <code>colores  = [ rojo ,  verde ]</code></li>
+      </ol>
+      <hr>
+      <h2 id="conclusión-1">Conclusión</h2>
+      <div class="highlight">
+      <p>Python es una excelente opción tanto para <strong>principiantes</strong>como para <strong>profesionales</strong>. Su versatilidad lo hace idealpara desarrollo web, ciencia de datos, inteligencia artificialy automatización.</p>
+      </div>
+      <figure><img src="https://www.python.org/static/community_logos/python-logo.png" alt="Logo oficial de Python"><figcaption>Logo oficial de Python</figcaption></figure>
+    </main>
+    <footer class="doc-footer">
+      <p>Generado por el Compilador MarkDoc</p>
+    </footer>
+  </div>
+</body>
+</html>

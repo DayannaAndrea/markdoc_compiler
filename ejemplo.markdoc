@@ -1,0 +1,165 @@
+// ============================================================
+//  ejemplo.markdoc
+//  Documento de ejemplo completo del lenguaje MarkDoc
+//  Demuestra todas las construcciones del lenguaje
+// ============================================================
+
+@page "Manual de MarkDoc – Referencia Completa"
+@style theme="light" font="sans-serif"
+
+# MarkDoc: Lenguaje de Marcado Compilado
+
+
+## ¿Qué es MarkDoc?
+
+@para {
+  @bold{MarkDoc} es un lenguaje de marcado minimalista diseñado para
+  la escritura de documentos técnicos. Sus directivas comienzan con
+  @code{@} y su estructura basada en @italic{llaves} lo hace
+  fácilmente analizable por un compilador.
+}
+
+@para {
+  Este documento sirve como referencia de todas las construcciones
+  del lenguaje. El compilador lo transforma en @bold{HTML5} semántico
+  con soporte para múltiples temas visuales.
+}
+
+## Encabezados
+
+@para {
+  MarkDoc soporta tres niveles de encabezados usando el símbolo
+  @code{#}:
+}
+
+@code[markdoc] {
+  # Título principal (H1)
+  ## Sección (H2)
+  ### Subsección (H3)
+}
+
+## Énfasis de Texto
+
+@para {
+  El texto puede tener @bold{negrita con @code{@bold{...}}}
+  o @italic{cursiva con @code{@italic{...}}}.
+  También se pueden @span[highlight]{resaltar fragmentos}
+  usando @code{@span[clase]{...}}.
+}
+
+## Listas
+
+### Lista sin orden
+
+@list {
+  - Primer elemento de la lista
+  - Segundo elemento con @bold{negrita}
+  - Tercer elemento con @italic{cursiva}
+  - Cuarto elemento con @link["https://markdoc.dev"]{enlace}
+}
+
+### Lista numerada
+
+@olist {
+  - Paso 1: Instalar Python 3.10+
+  - Paso 2: Clonar el repositorio
+  - Paso 3: Ejecutar @code{python main.py ejemplo.markdoc}
+  - Paso 4: Abrir el HTML generado en el navegador
+}
+
+## Tablas
+
+@table {
+  | Directiva  | Tipo    | Descripción                  |
+  | @page      | Bloque  | Declara el título del doc    |
+  | @style     | Bloque  | Configura tema y fuente      |
+  | @para      | Bloque  | Párrafo de texto             |
+  | @list      | Bloque  | Lista sin orden              |
+  | @olist     | Bloque  | Lista numerada               |
+  | @table     | Bloque  | Tabla de datos               |
+  | @div       | Bloque  | Contenedor con clase CSS     |
+  | @code      | Bloque  | Bloque de código             |
+  | @hr        | Bloque  | Línea horizontal             |
+  | @img       | Bloque  | Imagen con alt-text          |
+  | @bold      | Inline  | Negrita                      |
+  | @italic    | Inline  | Cursiva                      |
+  | @link      | Inline  | Hipervínculo                 |
+  | @span      | Inline  | Span con clase CSS           |
+}
+
+@hr
+
+## Bloques de Código
+
+@para {
+  Los bloques de código se declaran con @code{@code[lenguaje]{...}}
+  y soportan cualquier lenguaje de programación:
+}
+
+@code[python] {
+  def fibonacci(n: int) -> int:
+      if n <= 1:
+          return n
+      return fibonacci(n - 1) + fibonacci(n - 2)
+
+  for i in range(10):
+      print(f"fib({i}) = {fibonacci(i)}")
+}
+
+@code[javascript] {
+  const compilar = async (fuente) => {
+    const resultado = await markdoc.compile(fuente);
+    if (resultado.exito) {
+      document.body.innerHTML = resultado.html;
+    }
+  };
+}
+
+## Contenedores DIV
+
+@div[note] {
+  @para {
+    @bold{Nota:} Los contenedores @code{@div} permiten agrupar
+    bloques y aplicarles estilos CSS predefinidos o personalizados.
+  }
+}
+
+@div[warning] {
+  @para {
+    @bold{Advertencia:} Las clases @code{highlight}, @code{note}
+    y @code{warning} tienen estilos predefinidos en el tema.
+  }
+}
+
+@hr
+
+## Imágenes y Medios
+
+@para {
+  Las imágenes se insertan con la directiva @code{@img}:
+}
+
+@img["https://via.placeholder.com/800x300/2563eb/ffffff?text=MarkDoc+Compiler"] "Imagen de ejemplo del compilador MarkDoc"
+
+## Fases del Compilador
+
+@olist {
+  - @bold{Fase 1 – Léxico:} El @italic{Lexer} tokeniza el código fuente
+  - @bold{Fase 2 – Sintáctico:} El @italic{Parser} construye el AST
+  - @bold{Fase 3 – Semántico:} El analizador valida las reglas
+  - @bold{Fase 4 – IR:} Se genera la Representación Intermedia (JSON)
+  - @bold{Fase 5 – Código:} El generador produce HTML5 final
+}
+
+@hr
+
+## Resumen
+
+@div[container] {
+  @para {
+    MarkDoc demuestra los principios fundamentales de los compiladores:
+    análisis léxico, sintáctico y semántico, generación de representación
+    intermedia y síntesis de código de salida. Su diseño minimalista
+    hace que cada fase sea clara y fácil de entender.
+  }
+}

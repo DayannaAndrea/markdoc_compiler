@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de MarkDoc – Referencia Completa</title>
+  <style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f5;
+    --text: #1a1a1a;
+    --text-muted: #666666;
+    --accent: #2563eb;
+    --border: #e0e0e0;
+    --code-bg: #f0f0f0;
+    --code-text: #c7254e;
+    --link: #2563eb;
+    --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: 17px;
+  line-height: 1.75;
+  padding: 0;
+}
+
+.page-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Encabezados ── */
+h1, h2, h3 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+h1 { font-size: 2.2rem; border-bottom: 3px solid var(--accent); padding-bottom: 0.3rem; }
+h2 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem; }
+h3 { font-size: 1.2rem; }
+
+/* ── Párrafo ── */
+p { margin-bottom: 1rem; }
+
+/* ── Listas ── */
+ul, ol { margin: 0.5rem 0 1rem 1.6rem; }
+li { margin-bottom: 0.3rem; }
+
+/* ── Tabla ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+th {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+tr:nth-child(even) td { background: var(--bg-alt); }
+
+/* ── Código ── */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+pre code {
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.lang-badge {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  float: right;
+  margin-bottom: 0.3rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── HR ── */
+hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* ── Imagen ── */
+img { max-width: 100%; height: auto; border-radius: 6px; margin: 0.8rem 0; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+/* ── Enlace ── */
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-bottom-color: var(--link); }
+
+/* ── Bold / Italic ── */
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ── DIV con clase ── */
+.container { max-width: 680px; margin: 0 auto; }
+.highlight { background: var(--bg-alt); border-left: 4px solid var(--accent);
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.note      { background: #fffbeb; border-left: 4px solid #f59e0b;
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.warning   { background: #fff1f2; border-left: 4px solid #f43f5e;
+             padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+
+/* ── TOC ── */
+nav.toc {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+nav.toc h4 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+nav.toc ul { margin: 0; list-style: none; padding: 0; }
+nav.toc li { margin: 0.2rem 0; }
+nav.toc li.level2 { padding-left: 1rem; }
+nav.toc li.level3 { padding-left: 2rem; }
+nav.toc a  { color: var(--text-muted); font-size: 0.88rem; }
+nav.toc a:hover { color: var(--link); }
+
+/* ── Header del documento ── */
+header.doc-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+}
+header.doc-header h1 {
+  font-size: 2.6rem;
+  border: none;
+  margin: 0;
+}
+
+footer.doc-footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="doc-header">
+      <h1>Manual de MarkDoc – Referencia Completa</h1>
+    </header>
+    <main>
+    <nav class="toc">
+      <h4>Tabla de Contenidos</h4>
+      <ul>
+      <li class="level1"><a href="#markdoc-lenguaje-de-marcado-compilado">MarkDoc: Lenguaje de Marcado Compilado</a></li>
+      <li class="level2"><a href="#qué-es-markdoc">¿Qué es MarkDoc?</a></li>
+      <li class="level2"><a href="#encabezados">Encabezados</a></li>
+      <li class="level2"><a href="#énfasis-de-texto">Énfasis de Texto</a></li>
+      <li class="level2"><a href="#listas">Listas</a></li>
+      <li class="level3"><a href="#lista-sin-orden">Lista sin orden</a></li>
+      <li class="level3"><a href="#lista-numerada">Lista numerada</a></li>
+      <li class="level2"><a href="#tablas">Tablas</a></li>
+      <li class="level2"><a href="#bloques-de-código">Bloques de Código</a></li>
+      <li class="level2"><a href="#contenedores-div">Contenedores DIV</a></li>
+      <li class="level2"><a href="#imágenes-y-medios">Imágenes y Medios</a></li>
+      <li class="level2"><a href="#fases-del-compilador">Fases del Compilador</a></li>
+      <li class="level2"><a href="#resumen">Resumen</a></li>
+      </ul>
+    </nav>
+      <h1 id="markdoc-lenguaje-de-marcado-compilado-1">MarkDoc: Lenguaje de Marcado Compilado</h1>
+      <h2 id="qué-es-markdoc-1">¿Qué es MarkDoc?</h2>
+      <p><strong>MarkDoc</strong>es un lenguaje de marcado minimalista diseñado parala escritura de documentos técnicos. Sus directivas comienzan con<code>@</code>y su estructura basada en <em>llaves</em>lo hacefácilmente analizable por un compilador.</p>
+      <p>Este documento sirve como referencia de todas las construccionesdel lenguaje. El compilador lo transforma en <strong>HTML5</strong>semánticocon soporte para múltiples temas visuales.</p>
+      <h2 id="encabezados-1">Encabezados</h2>
+      <p>MarkDoc soporta tres niveles de encabezados usando el símbolo<code>#</code>:</p>
+      <pre><span class="lang-badge">markdoc</span><code># Título principal (H1) ## Sección (H2) ### Subsección (H3)</code></pre>
+      <h2 id="énfasis-de-texto-1">Énfasis de Texto</h2>
+      <p>El texto puede tener <strong>negrita con <code>@bold { ...</code></strong></p>
+      <pre><code>@italic { ...</code></pre>
+      <pre><code>@span [ clase ] { ...</code></pre>
+      <h2 id="listas-1">Listas</h2>
+      <h3 id="lista-sin-orden-1">Lista sin orden</h3>
+      <ul>
+        <li>Primer elemento de la lista</li>
+        <li>Segundo elemento con <strong>negrita</strong></li>
+        <li>Tercer elemento con <em>cursiva</em></li>
+        <li>Cuarto elemento con <a href="https://markdoc.dev" target="_blank" rel="noopener">enlace</a></li>
+      </ul>
+      <h3 id="lista-numerada-1">Lista numerada</h3>
+      <ol>
+        <li>Paso 1: Instalar Python 3.10+</li>
+        <li>Paso 2: Clonar el repositorio</li>
+        <li>Paso 3: Ejecutar <code>python main.py ejemplo.markdoc</code></li>
+        <li>Paso 4: Abrir el HTML generado en el navegador</li>
+      </ol>
+      <h2 id="tablas-1">Tablas</h2>
+      <table>
+        <thead><tr>
+          <th>Directiva</th>
+          <th>Tipo</th>
+          <th>Descripción</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>@page</td>
+            <td>Bloque</td>
+            <td>Declara el título del doc</td>
+          </tr>
+          <tr>
+            <td>@style</td>
+            <td>Bloque</td>
+            <td>Configura tema y fuente</td>
+          </tr>
+          <tr>
+            <td>@para</td>
+            <td>Bloque</td>
+            <td>Párrafo de texto</td>
+          </tr>
+          <tr>
+            <td>@list</td>
+            <td>Bloque</td>
+            <td>Lista sin orden</td>
+          </tr>
+          <tr>
+            <td>@olist</td>
+            <td>Bloque</td>
+            <td>Lista numerada</td>
+          </tr>
+          <tr>
+            <td>@table</td>
+            <td>Bloque</td>
+            <td>Tabla de datos</td>
+          </tr>
+          <tr>
+            <td>@div</td>
+            <td>Bloque</td>
+            <td>Contenedor con clase CSS</td>
+          </tr>
+          <tr>
+            <td>@code</td>
+            <td>Bloque</td>
+            <td>Bloque de código</td>
+          </tr>
+          <tr>
+            <td>@hr</td>
+            <td>Bloque</td>
+            <td>Línea horizontal</td>
+          </tr>
+          <tr>
+            <td>@img</td>
+            <td>Bloque</td>
+            <td>Imagen con alt-text</td>
+          </tr>
+          <tr>
+            <td>@bold</td>
+            <td>Inline</td>
+            <td>Negrita</td>
+          </tr>
+          <tr>
+            <td>@italic</td>
+            <td>Inline</td>
+            <td>Cursiva</td>
+          </tr>
+          <tr>
+            <td>@link</td>
+            <td>Inline</td>
+            <td>Hipervínculo</td>
+          </tr>
+          <tr>
+            <td>@span</td>
+            <td>Inline</td>
+            <td>Span con clase CSS</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <h2 id="bloques-de-código-1">Bloques de Código</h2>
+      <p>Los bloques de código se declaran con <code>@code [ lenguaje ] { ...</code></p>
+      <pre><span class="lang-badge">python</span><code>def fibonacci(n: int) -&gt; int: if n &lt; = 1: return n return fibonacci(n - 1) + fibonacci(n - 2) for i in range(10): print(f fib({i}) = {fibonacci(i)} )</code></pre>
+      <pre><span class="lang-badge">javascript</span><code>const compilar  = async (fuente)  = &gt;  { const resultado  = await markdoc.compile(fuente); if (resultado.exito)  { document.body.innerHTML  = resultado.html;</code></pre>
+      <h2 id="contenedores-div-1">Contenedores DIV</h2>
+      <div class="note">
+      <p><strong>Nota:</strong>Los contenedores <code>@div</code>permiten agruparbloques y aplicarles estilos CSS predefinidos o personalizados.</p>
+      </div>
+      <div class="warning">
+      <p><strong>Advertencia:</strong>Las clases <code>highlight</code>, <code>note</code>y <code>warning</code>tienen estilos predefinidos en el tema.</p>
+      </div>
+      <hr>
+      <h2 id="imágenes-y-medios-1">Imágenes y Medios</h2>
+      <p>Las imágenes se insertan con la directiva <code>@img</code>:</p>
+      <figure><img src="https://via.placeholder.com/800x300/2563eb/ffffff?text=MarkDoc+Compiler" alt="Imagen de ejemplo del compilador MarkDoc"><figcaption>Imagen de ejemplo del compilador MarkDoc</figcaption></figure>
+      <h2 id="fases-del-compilador-1">Fases del Compilador</h2>
+      <ol>
+        <li><strong>Fase 1 – Léxico:</strong>El <em>Lexer</em>tokeniza el código fuente</li>
+        <li><strong>Fase 2 – Sintáctico:</strong>El <em>Parser</em>construye el AST</li>
+        <li><strong>Fase 3 – Semántico:</strong>El analizador valida las reglas</li>
+        <li><strong>Fase 4 – IR:</strong>Se genera la Representación Intermedia (JSON)</li>
+        <li><strong>Fase 5 – Código:</strong>El generador produce HTML5 final</li>
+      </ol>
+      <hr>
+      <h2 id="resumen-1">Resumen</h2>
+      <div class="container">
+      <p>MarkDoc demuestra los principios fundamentales de los compiladores:análisis léxico, sintáctico y semántico, generación de representaciónintermedia y síntesis de código de salida. Su diseño minimalistahace que cada fase sea clara y fácil de entender.</p>
+      </div>
+    </main>
+    <footer class="doc-footer">
+      <p>Generado por el Compilador MarkDoc</p>
+    </footer>
+  </div>
+</body>
+</html>
